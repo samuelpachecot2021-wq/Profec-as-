@@ -1,0 +1,27 @@
+{
+  "voz": null,
+  "musica": {"tension": 4, "esperanza": [7, null]},
+  "escenas": [
+    {"dura": 6.5},
+    {"dura": 7},
+    {"dura": 8},
+    {"dura": 8},
+    {"dura": 9},
+    {"dura": 8},
+    {"dura": 7.5},
+    {"dura": 7},
+    {"dura": 7},
+    {"dura": 7}
+  ],
+  "sonidos": [
+    ["golpe", 1, null, 4.2, 1],
+    ["trueno", 4, null, 0.15, 0.7],
+    ["trueno", 4, null, 4.3, 0.7],
+    ["trueno", 4, null, 7, 0.7],
+    ["golpe", 2, null, 0.9, 0.5],
+    ["golpe", 3, null, 0.8, 0.5],
+    ["golpe", 4, null, 0.9, 0.5],
+    ["golpe", 7, null, 0.7, 0.5],
+    ["golpe", 9, null, 1, 0.5]
+  ]
+}

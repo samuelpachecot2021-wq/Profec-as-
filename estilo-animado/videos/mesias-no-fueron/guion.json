@@ -1,0 +1,34 @@
+{
+  "voz": {"locutor": 6, "velocidad": 1.0},
+  "musica": {"tension": 7, "esperanza": [12, 1]},
+  "escenas": [
+    {"frases": [["Ellos sabían dónde nacería el Mesías...", 0.3], ["y no fueron a verlo.", 0.6]]},
+    {"frases": [["Y lo más grave es que hoy está pasando otra vez.", 0.7]]},
+    {"frases": [["Mateo capítulo 2.", 0.4], ["Unos magos llegan a Jerusalén y preguntan:", 0.3], ["«¿Dónde está el rey que ha nacido?»", 0.6]]},
+    {"frases": [["Herodes llama a los expertos en las Escrituras,", 0.2], ["y ellos responden sin dudar:", 0.45], ["«En Belén».", 0.8]]},
+    {"frases": [["Tenían la profecía.", 0.35], ["Tenían el lugar exacto.", 0.35], ["Y Belén estaba a unos nueve kilómetros.", 0.7]]},
+    {"frases": [["¿Sabes cuántos de ellos fueron, según el relato?", 0.95], ["No se menciona a ninguno.", 1.0]]},
+    {"frases": [["Los extranjeros cruzaron tierras lejanas para adorarlo.", 0.4], ["Los religiosos no caminaron ni nueve kilómetros.", 0.9]]},
+    {"frases": [["Ahora escucha esta advertencia, porque es para ti.", 0.8]]},
+    {"frases": [["Esta noche millones celebrarán que Cristo vino,", 0.3], ["pero no están preparados para el arrebatamiento de la iglesia.", 0.7]]},
+    {"frases": [["Conocen el versículo.", 0.35], ["Comparten la profecía.", 0.4], ["Pero siguen sentados en Jerusalén.", 0.8]]},
+    {"frases": [["La Biblia dice que sonará la trompeta,", 0.3], ["y que será en un abrir y cerrar de ojos.", 0.5], ["No habrá tiempo para prepararse.", 0.8]]},
+    {"frases": [["Nadie sabe el día ni la hora.", 0.45], ["Por eso Jesús dijo:", 0.35], ["«Velad».", 0.9]]},
+    {"frases": [["Saber la profecía no te prepara.", 0.5], ["Arrepentirte y rendirte a Cristo, sí.", 0.9]]},
+    {"frases": [["Si la trompeta sonara esta noche,", 0.45], ["¿estarías listo,", 0.35], ["o solo informado?", 2.3]]}
+  ],
+  "sonidos": [
+    ["golpe", 0, 1, -0.05, 0.5],
+    ["golpe", 3, 2, -0.05, 0.5],
+    ["golpe", 5, 1, -0.05, 0.5],
+    ["golpe", 6, 1, -0.05, 0.5],
+    ["golpe", 9, 2, -0.05, 0.5],
+    ["golpe", 11, 2, -0.05, 0.5],
+    ["golpe", 13, 2, -0.05, 0.5],
+    ["trueno", 7, null, 0.1, 0.6],
+    ["trueno", 7, null, 1.7, 0.4],
+    ["trompeta_corta", 10, null, -0.7, 0.09],
+    ["trompeta", 10, null, -0.2, 0.1],
+    ["trompeta", 13, 2, 1.02, 0.09]
+  ]
+}

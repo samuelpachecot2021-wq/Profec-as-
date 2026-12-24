@@ -51,6 +51,13 @@ Los proyectos se guardan solos; si cierra la app o se apaga el equipo, la produc
 
 ---
 
+## 📲 Videos cortos animados
+
+La carpeta [`estilo-animado/`](estilo-animado/README.md) guarda el estilo de videos verticales con dibujos, narrador y subtítulos
+(TikTok, Reels y Shorts). Se usa aparte de la aplicación.
+
+---
+
 ## 🔑 Claves de servicios (opcional, desde el menú **Ajustes**)
 
 La app **funciona sin ninguna clave** (voz neuronal gratuita, imágenes de Wikimedia y NASA, música propia, guion en modo local).
