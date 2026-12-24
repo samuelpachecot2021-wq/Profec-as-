@@ -37,7 +37,8 @@ python3 motor/descargar_voz.py     # voz, ~145 MB
 | `motor/voz.py` · `sonido.py` · `dibujar.cjs` | Narración y tiempos · música y mezcla · cuadros |
 
 **Guion.** Una escena lleva `frases` (narrada) o `dura` (muda, en segundos; `"voz": null` si todo el video es mudo).
-Los locutores van de 0 a 9; el **6** es el narrador grave. Escriba con letras los números que deban leerse así.
+**Voz fija del canal: locutor 6** (narrador grave), `"voz": {"locutor": 6, "velocidad": 1.0}`. Úsela siempre en los videos
+narrados, salvo que el dueño pida otra. Escriba con letras los números que deban leerse así.
 Cada sonido es `[tipo, escena, frase o null, desfase, volumen]`, contando desde 0; tipos: `golpe`, `viento`, `trueno`,
 `trompeta`, `trompeta_corta`.
 
