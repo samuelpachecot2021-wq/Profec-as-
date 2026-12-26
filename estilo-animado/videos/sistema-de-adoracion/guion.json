@@ -1,0 +1,31 @@
+{
+  "voz": {"locutor": 6, "velocidad": 1.0},
+  "musica": {"tension": 0, "esperanza": [8, 1]},
+  "escenas": [
+    {"frases": [["¿Y si el sistema religioso del Anticristo estuviera comenzando a prepararse delante de nuestros ojos", 0.2], ["y muchos no se dieran cuenta?", 0.75]]},
+    {"frases": [["La Biblia advierte que en los últimos tiempos", 0.2], ["no solamente habrá un sistema político y económico,", 0.3], ["sino también un sistema de adoración.", 0.75]]},
+    {"frases": [["Apocalipsis 13:8 dice:", 0.4], ["«Y la adoraron todos los moradores de la tierra", 0.25], ["cuyos nombres no estaban escritos en el libro de la vida».", 0.85]]},
+    {"frases": [["El peligro es que este sistema", 0.15], ["no necesariamente se presentará como un enemigo de la religión,", 0.3], ["sino como una alternativa capaz de ofrecer unidad, paz y esperanza a la humanidad.", 0.75]]},
+    {"frases": [["Pero una unidad espiritual que desplaza a Cristo", 0.3], ["puede convertirse en un instrumento de engaño.", 0.8]]},
+    {"frases": [["Jesús advirtió en Mateo 24:24", 0.2], ["que se levantarían falsos cristos y falsos profetas,", 0.35], ["capaces de engañar, si fuera posible, aun a los escogidos.", 0.8]]},
+    {"frases": [["Por eso, el mayor peligro para la Iglesia", 0.2], ["no es solamente la persecución,", 0.35], ["sino el engaño disfrazado de espiritualidad.", 0.8]]},
+    {"frases": [["No todo lo que habla de Dios viene de Dios.", 0.55], ["No todo lo que promete paz conduce a la verdad.", 0.85]]},
+    {"frases": [["La pregunta es:", 0.4], ["¿estamos desarrollando el discernimiento espiritual necesario", 0.15], ["para reconocer el engaño cuando llegue?", 2.3]]}
+  ],
+  "sonidos": [
+    ["trueno", 0, null, 0.1, 0.6],
+    ["trueno", 0, 1, 0.1, 0.4],
+    ["golpe", 1, 1, 0.95, 0.35],
+    ["golpe", 1, 1, 1.4, 0.35],
+    ["golpe", 1, 2, 0.1, 0.6],
+    ["golpe", 2, 1, -0.05, 0.5],
+    ["golpe", 3, 1, 0.6, 0.4],
+    ["golpe", 4, 1, -0.05, 0.55],
+    ["golpe", 5, 1, -0.05, 0.45],
+    ["viento", 5, 2, 0.5, 0.5],
+    ["golpe", 6, 2, -0.05, 0.55],
+    ["golpe", 7, 1, -0.05, 0.5],
+    ["viento", 8, 2, 0.5, 0.5],
+    ["golpe", 8, 2, 0.6, 0.6]
+  ]
+}

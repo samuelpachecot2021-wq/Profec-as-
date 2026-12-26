@@ -49,6 +49,7 @@ Cada sonido es `[tipo, escena, frase o null, desfase, volumen]`, contando desde 
 * Fondos: `night`, `land`, `city`, `grid`, `dune`, `town`, `star`, `rays`, `bolt`
 * Personajes: `robe` (túnica; opciones `sit`, `kneel`, `up`, `point`, `scroll`, `phone`, `crown`…), `man`, `robot`, `camel`, `crowd`, `bike`
 * Naciones y Babilonia: `bandera`, `capitolio`, `babilonia`, `balanza`, `biblia`, `mano`, `ejercito`
+* Engaño y discernimiento: `encapuchado`, `mascara`, `oveja` (`lobo`), `iglesia`, `cruz`
 * Textos: `head` (título), `scroll` (versículo en pergamino), `card`, `box`, `cap`, `pop`, `ref` (cita bíblica)
 
 ## Antes de publicar
