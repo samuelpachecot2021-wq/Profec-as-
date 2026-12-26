@@ -1,0 +1,37 @@
+{
+  "voz": {"locutor": 6, "velocidad": 1.0},
+  "musica": {"tension": 3, "esperanza": [9, 0]},
+  "escenas": [
+    {"frases": [["¿Qué le espera a Estados Unidos en 2027?", 0.7]]},
+    {"frases": [["Existe una advertencia bíblica que toda gran potencia debería escuchar…", 0.45], ["y que podría cambiar nuestra manera de entender los acontecimientos actuales.", 0.7]]},
+    {"frases": [["Hace más de dos mil quinientos años,", 0.25], ["Babilonia era un imperio poderoso que se creía invencible.", 0.55]]},
+    {"frases": [["Pero mientras su rey celebraba un gran banquete,", 0.25], ["una mano misteriosa escribió sobre la pared", 0.2], ["una sentencia estremecedora.", 0.7]]},
+    {"frases": [["Daniel 5:27 dice:", 0.4], ["«Pesado has sido en balanza,", 0.3], ["y fuiste hallado falto».", 0.95]]},
+    {"frases": [["Aquella misma noche,", 0.3], ["Babilonia perdió su poder.", 0.9]]},
+    {"frases": [["Hoy, Estados Unidos enfrenta", 0.15], ["profundas divisiones internas,", 0.25], ["tensiones internacionales", 0.2], ["y grandes desafíos espirituales.", 0.7]]},
+    {"frases": [["La Biblia no establece una fecha profética para esta nación,", 0.4], ["pero revela un principio que ninguna potencia puede ignorar.", 0.7]]},
+    {"frases": [["Proverbios 14:34 declara:", 0.4], ["«La justicia engrandece a la nación;", 0.4], ["mas el pecado es afrenta de las naciones».", 0.9]]},
+    {"frases": [["Pero todavía hay esperanza.", 0.55], ["Jeremías 18 enseña que,", 0.2], ["cuando una nación se arrepiente de su maldad,", 0.3], ["Dios puede apartar el juicio anunciado.", 0.8]]},
+    {"frases": [["Estados Unidos necesita algo más que poder militar,", 0.25], ["estabilidad económica", 0.2], ["y liderazgo político…", 0.6], ["¡Necesita volver a Dios!", 0.9]]},
+    {"frases": [["Y aquí surge una pregunta inevitable:", 0.45], ["si Dios pesara hoy a Estados Unidos", 0.2], ["en la misma balanza que pesó a Babilonia…", 0.6], ["¿qué encontraría?", 2.4]]}
+  ],
+  "sonidos": [
+    ["trueno", 0, null, 0.1, 0.6],
+    ["golpe", 0, 0, -0.05, 0.5],
+    ["golpe", 2, 1, -0.05, 0.5],
+    ["viento", 3, 1, -0.1, 0.4],
+    ["golpe", 3, 2, -0.05, 0.5],
+    ["golpe", 4, 1, -0.05, 0.5],
+    ["golpe", 4, 2, -0.05, 0.6],
+    ["trueno", 5, null, 0.1, 0.7],
+    ["golpe", 5, 1, 0.4, 0.6],
+    ["golpe", 6, 1, -0.05, 0.4],
+    ["golpe", 6, 2, -0.05, 0.4],
+    ["golpe", 6, 3, -0.05, 0.4],
+    ["golpe", 8, 1, -0.05, 0.5],
+    ["trueno", 8, 2, 0.1, 0.5],
+    ["golpe", 10, 3, -0.05, 0.6],
+    ["trueno", 11, 1, 0.0, 0.3],
+    ["golpe", 11, 3, -0.05, 0.7]
+  ]
+}

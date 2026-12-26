@@ -38,7 +38,8 @@ python3 motor/descargar_voz.py     # voz, ~145 MB
 
 **Guion.** Una escena lleva `frases` (narrada) o `dura` (muda, en segundos; `"voz": null` si todo el video es mudo).
 **Voz fija del canal: locutor 6** (narrador grave), `"voz": {"locutor": 6, "velocidad": 1.0}`. Úsela siempre en los videos
-narrados, salvo que el dueño pida otra. Escriba con letras los números que deban leerse así.
+narrados, salvo que el dueño pida otra. Las cifras y citas (`2027`, `Daniel 5:27`)
+se leen solas en palabras.
 Cada sonido es `[tipo, escena, frase o null, desfase, volumen]`, contando desde 0; tipos: `golpe`, `viento`, `trueno`,
 `trompeta`, `trompeta_corta`.
 
@@ -47,6 +48,7 @@ Cada sonido es `[tipo, escena, frase o null, desfase, volumen]`, contando desde 
 
 * Fondos: `night`, `land`, `city`, `grid`, `dune`, `town`, `star`, `rays`, `bolt`
 * Personajes: `robe` (túnica; opciones `sit`, `kneel`, `up`, `point`, `scroll`, `phone`, `crown`…), `man`, `robot`, `camel`, `crowd`, `bike`
+* Naciones y Babilonia: `bandera`, `capitolio`, `babilonia`, `balanza`, `biblia`, `mano`, `ejercito`
 * Textos: `head` (título), `scroll` (versículo en pergamino), `card`, `box`, `cap`, `pop`, `ref` (cita bíblica)
 
 ## Antes de publicar

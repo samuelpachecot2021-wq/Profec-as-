@@ -26,6 +26,32 @@ def motor():
     return decir
 
 
+UNI = ("cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete "
+       "dieciocho diecinueve veinte veintiuno veintidós veintitrés veinticuatro veinticinco veintiséis veintisiete "
+       "veintiocho veintinueve").split()
+DEC = "treinta cuarenta cincuenta sesenta setenta ochenta noventa".split()
+CEN = "ciento doscientos trescientos cuatrocientos quinientos seiscientos setecientos ochocientos novecientos".split()
+
+
+def en_letras(n):
+    if n < 30:
+        return UNI[n]
+    if n < 100:
+        return DEC[n // 10 - 3] + (f" y {UNI[n % 10]}" if n % 10 else "")
+    if n < 1000:
+        return "cien" if n == 100 else CEN[n // 100 - 1] + (f" {en_letras(n % 100)}" if n % 100 else "")
+    if n < 10000:
+        return ("mil" if n < 2000 else UNI[n // 1000] + " mil") + (f" {en_letras(n % 1000)}" if n % 1000 else "")
+    return str(n)
+
+
+def pronunciar(texto):
+    """Quita comillas y pasa cifras a palabras: «Daniel 5:27» -> «Daniel cinco, veintisiete»."""
+    texto = re.sub(r"[«»]", "", texto)
+    texto = re.sub(r"(\d+):(\d+)", r"\1, \2", texto)
+    return re.sub(r"\d+", lambda m: en_letras(int(m[0])), texto)
+
+
 def limpiar(x):
     """Recorta silencios e iguala el volumen de cada frase."""
     k = np.where(np.convolve(abs(x), np.ones(441) / 441, "same") > .008)[0]
@@ -49,7 +75,7 @@ def main(video):
             continue
         u, frases = .15, []
         for texto, pausa in e["frases"]:
-            hablado = re.sub(r"[«»]", "", texto).replace("capítulo 2.", "capítulo dos.")
+            hablado = pronunciar(texto)
             x, sr = decir(hablado, guion["voz"]["locutor"], guion["voz"]["velocidad"])
             x = limpiar(x)
             frases.append([round(u, 3), round(len(x) / sr, 3), texto])
