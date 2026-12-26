@@ -63,8 +63,8 @@ Cada sonido es `[tipo, escena, frase o null, desfase, volumen]`, contando desde 
 * Voz Supertonic 3: código MIT y modelo **BigScience Open RAIL-M** (`motor/LICENSE-voz-OpenRAIL-M.txt`). Es gratuita y sin
   regalías (§2), y el licenciante no reclama derechos sobre el audio generado (§6). A cambio, el Anexo A **obliga a avisar que
   el contenido es generado por máquina** (e) y prohíbe, entre otras cosas, suplantar a personas (g) y difundir falsedades para
-  dañar (c). Por eso el video muestra «Voz generada con IA» al principio y al final: no quite ese aviso, y repítalo en la
-  descripción. Se descarga del paquete npm `@3sln/donki-lle-voice-multi`.
+  dañar (c). El dueño prefiere que el aviso no salga en la imagen, así que **siempre** debe ir
+  «Voz generada con IA» en la descripción y activada la etiqueta de contenido con IA de cada red. Se descarga del paquete npm `@3sln/donki-lle-voice-multi`.
 * Biblia: la Reina-Valera 1960 tiene derechos de autor (Sociedades Bíblicas Unidas). Para monetizar sin dudas, cite la
   **Reina-Valera 1909**, que es de dominio público. `prediccion-2036` cita la RVR1960.
 * Música y efectos: sintetizados por `motor/sonido.py`.
