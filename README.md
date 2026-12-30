@@ -59,6 +59,9 @@ Abra **Imágenes Facebook** en el menú, o haga doble clic en `public/imagenes-f
 2. Toque una para cambiar frase, fondo, foto, tamaño (4:5, cuadrada o historia 9:16) y el nombre de su página.
 3. **Descargar PNG**, o **Descargar todas (ZIP)** con los textos para publicar.
 
+Para noticias, **Buscar foto** encuentra fotos libres en Wikimedia Commons (dominio público, CC0, CC BY y CC BY-SA) y escribe el
+crédito en la imagen como «Foto de archivo». Esta búsqueda es lo único que necesita internet.
+
 Incluye un banco de frases por categoría y una revisión que avisa de fórmulas que Facebook penaliza, fechas proféticas y noticias sin fuente.
 
 ---

@@ -49,6 +49,7 @@ input[type=file]{position:absolute;opacity:0;width:1px;height:1px;min-height:0;p
 #sc span{padding:6px 2px}
 #chk{list-style:none;margin:0;padding:12px 14px;background:var(--panel);border-radius:8px;display:grid;gap:6px;font-size:15px}
 #chk .bad{color:#ff9d8f}#chk .ok{color:#d9d3df}
+#fs{display:grid;gap:8px}#fq{flex:1 1 180px;width:auto}#fr{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}#fr button{padding:0;overflow:hidden;height:88px}#fr img{width:100%;height:100%;object-fit:cover;display:block}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}
 .gal button{padding:0;border-radius:4px;overflow:hidden;border-width:2px;min-height:180px;background:#1c1920}
 .gal canvas{width:100%;display:block}
@@ -102,7 +103,10 @@ input[type=file]{position:absolute;opacity:0;width:1px;height:1px;min-height:0;p
     </div>
     <fieldset><legend>Fondo</legend><div class="row" id="sc"></div>
       <div class="row"><button id="var" type="button">Variar este fondo</button><label class="file" for="ph">Usar mi foto<input type="file" id="ph" accept="image/*"></label><button id="nof" type="button" hidden>Quitar foto</button></div>
+      <div id="fs"><label for="fq">Buscar foto real de la noticia<small>Fotos con licencia libre de Wikimedia Commons. Prueba con el lugar o la persona: Teherán, Jerusalén, Gansu.</small></label>
+        <div class="row"><input id="fq" type="search" autocomplete="off"><button id="fb" type="button">Buscar foto</button></div><p id="fm" class="soft" role="status"></p><div id="fr"></div></div>
       <div class="two" id="phc" hidden>
+        <label>Crédito de la foto<input id="cr" maxlength="110" autocomplete="off"></label>
         <label>Acercar<input type="range" id="pz" min="1" max="3" step=".01" value="1"></label>
         <label>Mover a los lados<input type="range" id="px" min="0" max="1" step=".01" value=".5"></label>
         <label>Mover arriba o abajo<input type="range" id="py" min="0" max="1" step=".01" value=".5"></label>
@@ -346,9 +350,9 @@ const shade=(g,H,st)=>{const q=g.createLinearGradient(0,0,0,H);st.forEach(([p,a]
 const lines=b=>b.split('\n').map(x=>x.trim()).filter(Boolean);
 
 /* ---------- Dibujo de cada formato ---------- */
-let photo=null;
+const PH={};let pid=0;
 function render(cv,P,O,pw){
- const H=SZ[O.z][1],k=pw/W,g=cv.getContext('2d');cv.width=pw;cv.height=Math.round(H*k);g.setTransform(k,0,0,k,0,0);
+ const photo=O.ph?PH[O.ph]:null,H=SZ[O.z][1],k=pw/W,g=cv.getContext('2d');cv.width=pw;cv.height=Math.round(H*k);g.setTransform(k,0,0,k,0,0);
  const M=70,CW=W-2*M,hc=O.h,tall=H>1500,top=tall?250:M,bot=tall?H-330:H-M,lite=P.s==='papel'&&!O.ph;
  const bgd=(y,h)=>{ if(O.ph&&photo){const s=Math.max(W/photo.width,h/photo.height)*O.pz,w=photo.width*s,q=photo.height*s;g.save();g.beginPath();g.rect(0,y,W,h);g.clip();g.drawImage(photo,(W-w)*O.px,y+(h-q)*O.py,w,q);g.restore()}
   else{const c=scene(P.s,P.n||0,pw,cv.height),sh=c.height*h/H;g.drawImage(c,0,h<H?Math.min(c.height*.04,c.height-sh):0,c.width,sh,0,y,W,h)}};
@@ -364,10 +368,10 @@ function render(cv,P,O,pw){
   const T=fit(g,P.t,{f:DISP,w:CW,h:Math.min(H*.42,y-top-120),max:158,lh:1.2,up:1});y-=T.h;put(g,T,M,y,{c:ink,hc:hi,sh:!lite});
   if(P.l)tag(g,P.l,M,y-72);brand(bot,ink,'left')
  }else if(P.y==='hoy'||P.y==='mito'){
-  const m=P.y==='mito',S=Math.round(H*(m?.46:.52));bgd(0,S);
-  const q=g.createLinearGradient(0,0,0,S);[[0,.1],[.3,.12],[.72,.8],[1,.93]].forEach(([p,a])=>q.addColorStop(p,`rgba(6,3,5,${m?Math.max(a,.62):a})`));g.fillStyle=q;g.fillRect(0,0,W,S);
+  const m=P.y==='mito',S=Math.round(H*(m?.46:photo?.6:.52));bgd(0,S);
+  const q=g.createLinearGradient(0,0,0,S);(photo?[[0,.12],[.4,.04],[.66,.72],[1,.94]]:[[0,.1],[.3,.12],[.72,.8],[1,.93]]).forEach(([p,a])=>q.addColorStop(p,`rgba(6,3,5,${m?Math.max(a,.62):a})`));g.fillStyle=q;g.fillRect(0,0,W,S);
   paper(S,H-S);
-  const T=fit(g,P.t,{f:DISP,w:CW,h:S-top-(m?170:190),max:m?118:128,lh:1.2,up:1});let y=S-46-T.h;if(m)y=top+70+(S-46-top-70-T.h)/2;
+  const T=fit(g,P.t,{f:DISP,w:CW,h:photo&&!m?S*.36:S-top-(m?170:190),max:m?118:photo?104:128,lh:1.2,up:1});let y=S-46-T.h;if(m)y=top+70+(S-46-top-70-T.h)/2;
   put(g,T,M,y,{c:'#fff',hc,sh:1});tag(g,P.l,M,y-72);
   const th=tag(g,P.l2,M,S-28,{bg:'#24130a',c:'#f6e6c4'}),a=S-28+th+30,e=bot-bh-(P.r?74:0);
   const B=fit(g,P.b.replace(/\*/g,''),{f:SER,wt:700,w:CW,h:e-a,max:76,lh:1.24}),yb=a+Math.max(0,(e-a-B.h)/2);put(g,B,M,yb,{c:'#24130a'});
@@ -396,11 +400,12 @@ function render(cv,P,O,pw){
   const B=fit(g,or?P.b:P.b.replace(/\*/g,''),{f:SER,wt:700,w:CW-20,h:e-top-T.h-rh-lh-(or?40:20),max:or?66:100,lh:1.24}),tot=lh+T.h+(or?28:0)+B.h+rh;
   let y=top+(e-top-tot)/2;tag(g,P.l,C,y,{al:'center'});y+=lh;if(or&&P.t)y=put(g,T,C,y,{al:'center',c:ink,hc:hi,sh:!lite})+28;
   y=put(g,B,C,y,{al:'center',c:ink,hc:hi,sh:!lite});if(P.r){g.font=`700 58px ${COND}`;g.fillStyle=hi;g.textAlign='center';g.textBaseline='alphabetic';g.fillText(P.r,C,y+76)}brand(bot)
- }}
+ }
+ if(photo&&O.cr){const ts=tall?170:16;let s=25;do g.font=`600 ${s}px ${COND}`;while(g.measureText(O.cr).width>W-60&&--s>14);const w=g.measureText(O.cr).width;g.fillStyle='rgba(0,0,0,.62)';g.fillRect(W-w-36,ts,w+22,s*1.5);g.fillStyle='#fff';g.textAlign='left';g.textBaseline='alphabetic';g.fillText(O.cr,W-w-25,ts+s*1.08)}}
 
 /* ---------- Estado ---------- */
 const KEY='imagenes-profeticas-1';
-let st={P:{...BANK[0]},O:{z:'4:5',h:COL[0],b:'',ph:false,pz:1,px:.5,py:.5},tema:''},hist=[],cat='Todas',cur=[];
+let st={P:{...BANK[0]},O:{z:'4:5',h:COL[0],b:'',cr:'',ph:false,pz:1,px:.5,py:.5},tema:''},hist=[],cat='Todas',cur=[];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({...st,O:{...st.O,ph:false}}))}catch{}};
 const load=d=>{if(d&&d.P&&LAY[d.P.y]&&SC[d.P.s]){st={P:{...BANK[0],...d.P},O:{...st.O,...d.O,ph:false},tema:d.tema||''};if(!SZ[st.O.z])st.O.z='4:5'}};
 const push=()=>{const s=JSON.stringify(st);if(hist[hist.length-1]!==s)hist.push(s);if(hist.length>60)hist.shift()};
@@ -413,7 +418,7 @@ const BN={noticia:'Línea de apoyo',hoy:'Versículo',mito:'Versículo o respuest
 function sync(){const P=st.P;for(const i of ['l','l2','t','b','r','c'])if($(i).value!==(P[i]||''))$(i).value=P[i]||'';$('brand').value=st.O.b;
  const u=USE[P.y].split(' ');for(const i of ['l','l2','t','b','r'])$('L'+i).hidden=!u.includes(i),$('L'+i).style.display=u.includes(i)?'':'none';$('bn').textContent=BN[P.y];
  press('lay',P.y);press('siz',st.O.z);press('sc',st.O.ph?'':P.s);press('col',st.O.h);$('nof').hidden=!st.O.ph;$('phc').hidden=!st.O.ph;$('phc').style.display=st.O.ph?'':'none';$('var').disabled=false;
- for(const i of ['pz','px','py'])$(i).value=st.O[i];check();save();paint()}
+ for(const i of ['pz','px','py','cr'])$(i).value=st.O[i];check();save();paint()}
 function check(){const P=st.P,u=USE[P.y].split(' '),im=u.map(i=>P[i]||'').join(' ').replace(/\*/g,''),all=im+' '+P.c,o=[];
  if(/(comparte|comparta|compartan|difunde|reenv[ií]a) (si|esto|este|ya|antes|con)|(escribe|comenta|di|pon|deja|decreta) (un |tu |tus )?[«"“]?am[eé]n|etiqueta a|(dale|da) (like|me gusta)|si crees.{0,25}(comenta|comparte|escribe)/i.test(all))o.push('Pide amén, compartir, «me gusta» o etiquetas. Facebook reduce el alcance de esos mensajes: cámbialo por una pregunta.');
  if(/(\b\d{1,2} de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)|\b20\d\d\b).{0,60}(arrebatamiento|fin del mundo|cristo (viene|regresa)|segunda venida)|(arrebatamiento|fin del mundo|cristo (viene|regresa)|segunda venida).{0,60}(\b\d{1,2} de [a-z]+|\b20\d\d\b)/i.test(all))o.push('Parece anunciar una fecha para la venida de Cristo. Revisa Mateo 24:36.');
@@ -454,11 +459,24 @@ btns('chips',Object.fromEntries(CHIPS.map(x=>[x,x])),k=>{$('tema').value=k;gen(k
 for(const i of ['l','l2','t','b','r','c']){$(i).onfocus=push;$(i).oninput=()=>{st.P[i]=$(i).value;check();save();if(i!=='c')paint()}}
 $('brand').onfocus=push;$('brand').oninput=()=>{st.O.b=$('brand').value;save();paint()};
 for(const i of ['pz','px','py'])$(i).oninput=()=>{st.O[i]=+$(i).value;paint()};
-$('ph').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const im=new Image;im.src=URL.createObjectURL(f);await im.decode();photo=im;push();Object.assign(st.O,{ph:true,pz:1,px:.5,py:.5});sync();say('')}catch{say('No se pudo abrir esa foto. Prueba con un JPG o PNG.')}};
+$('ph').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const im=new Image;im.src=URL.createObjectURL(f);await im.decode();usePhoto(im,'');say('')}catch{say('No se pudo abrir esa foto. Prueba con un JPG o PNG.')}};
+$('cr').onfocus=push;$('cr').oninput=()=>{st.O.cr=$('cr').value;save();paint()};
+function usePhoto(im,cr){push();PH[++pid]=im;Object.assign(st.O,{ph:pid,cr,pz:1,px:.5,py:.5});sync()}
+/* Búsqueda en Wikimedia Commons: solo dominio público, CC0, CC BY y CC BY-SA */
+if(window.claude)$('fs').hidden=true;
+const plain=s=>(new DOMParser().parseFromString(s||'','text/html').body.textContent||'').replace(/\s+/g,' ').trim();
+let fseq=0;
+async function photos(){const q=$('fq').value.trim(),n=++fseq;if(!q){$('fq').focus();return}$('fm').textContent='Buscando fotos…';$('fr').replaceChildren();
+ try{const u='https://commons.wikimedia.org/w/api.php?'+new URLSearchParams({action:'query',format:'json',formatversion:'2',origin:'*',generator:'search',gsrnamespace:'6',gsrlimit:'24',gsrsearch:q+' filetype:bitmap',prop:'imageinfo',iiprop:'url|size|mime|extmetadata',iiurlwidth:'1280'}),R=await fetch(u);if(!R.ok)throw Error(R.status);const d=await R.json();if(n!==fseq)return;
+  const L=(d.query?.pages||[]).sort((a,b)=>a.index-b.index).map(p=>{const i=p.imageinfo?.[0],m=i?.extmetadata||{};return i&&{th:i.thumburl||i.url,w:i.width,mime:i.mime,lic:plain(m.LicenseShortName?.value),by:plain(m.Artist?.value).slice(0,50)||'autor desconocido',t:p.title.replace(/^File:|\.\w+$/g,'')}}).filter(x=>x&&x.w>=800&&/jpeg|png|webp/.test(x.mime)&&/^(public domain|pd|cc0|cc by(-sa)? \d)/i.test(x.lic));
+  $('fm').textContent=L.length?'Toca una foto. Comprueba que muestra lo que dice la noticia.':'No hay fotos libres con esa búsqueda. Prueba solo con el lugar o la persona.';
+  $('fr').replaceChildren(...L.map(x=>{const b=document.createElement('button'),g=document.createElement('img');b.type='button';b.title=x.t+' · '+x.by+' · '+x.lic;g.src=x.th;g.alt=x.t;g.crossOrigin='anonymous';g.loading='lazy';b.append(g);b.onclick=async()=>{$('fm').textContent='Cargando foto…';try{const im=new Image;im.crossOrigin='anonymous';im.src=x.th;await im.decode();usePhoto(im,'Foto de archivo: '+x.by+' / '+x.lic);$('fm').textContent=x.t}catch{$('fm').textContent='Esa foto no se pudo cargar. Elige otra.'}};return b}))
+ }catch{if(n===fseq)$('fm').textContent='No se pudo buscar. Revisa tu conexión a internet e inténtalo otra vez.'}}
+$('fb').onclick=photos;$('fq').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();photos()}};
 $('nof').onclick=()=>{push();st.O.ph=false;sync()};
 $('var').onclick=()=>{push();st.O.ph=false;st.P.n=((st.P.n||0)+1)%50;sync()};
 $('rnd').onclick=()=>{let P;do P=BANK[Math.random()*BANK.length|0];while(P.t===st.P.t&&P.b===st.P.b);push();st.P={...P,n:Math.random()*50|0};st.O.ph=false;sync()};
-$('undo').onclick=()=>{let s;while((s=hist.pop())&&s===JSON.stringify(st));if(!s)return say('No hay más cambios que deshacer.');st=JSON.parse(s);if(!photo)st.O.ph=false;sync();say('')};
+$('undo').onclick=()=>{let s;while((s=hist.pop())&&s===JSON.stringify(st));if(!s)return say('No hay más cambios que deshacer.');st=JSON.parse(s);if(!PH[st.O.ph])st.O.ph=false;sync();say('')};
 $('dl').onclick=async()=>{const b=$('dl');b.disabled=true;try{render($('cv'),st.P,st.O,W);await give(slug(st.P)+'.png',await blob($('cv')));say('Imagen lista: 1080 × '+SZ[st.O.z][1]+'.')}catch{say('La descarga no se completó. Inténtalo otra vez.')}b.disabled=false};
 $('zip').onclick=async()=>{const b=$('zip'),fs=[],t=b.textContent;b.disabled=true;try{for(let i=0;i<cur.length;i++){b.textContent=`Creando ${i+1} de ${cur.length}`;await new Promise(r=>setTimeout(r,20));const c=mkc(9,9);render(c,cur[i],{...st.O,ph:false},W);fs.push([`${i+1}-${slug(cur[i])}.png`,await blob(c)])}
  fs.push(['textos-para-publicar.txt',new Blob([cur.map((p,i)=>`${i+1}. ${(p.t||p.r).replace(/\*/g,'')}\n\n${p.c}`).join('\n\n----------\n\n')])]);await give('imagenes-'+norm(st.tema).replace(/[^a-z0-9]+/g,'-').slice(0,40)+'.zip',await zip(fs))}catch{say('La descarga no se completó. Inténtalo otra vez.')}b.textContent=t;b.disabled=false};
@@ -472,7 +490,7 @@ async function start(d){
  load(d);$('tema').value=st.tema;
  for(const b of $('sc').children){const c=mkc(120,150),n=b.textContent;c.getContext('2d').drawImage(scene(b.dataset.k,0,120,150),0,0);const s=document.createElement('span');s.textContent=n;b.replaceChildren(c,s)}
  sync();if(st.tema)gen(st.tema);bank();window.__listo=true}
-window.__api={BANK,render,ideas,V};
+window.__api={BANK,render,ideas,V,PH};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({...st,O:{...st.O,ph:false}}));
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 }
