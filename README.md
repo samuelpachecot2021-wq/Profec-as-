@@ -51,6 +51,18 @@ Los proyectos se guardan solos; si cierra la app o se apaga el equipo, la produc
 
 ---
 
+## 🖼️ Imágenes para Facebook
+
+Abra **Imágenes Facebook** en el menú, o haga doble clic en `public/imagenes-facebook.html` (funciona sola, sin internet ni instalación).
+
+1. Escriba la noticia o el tema y pulse **Crear ideas**: salen 9 imágenes con ganchos distintos y el versículo relacionado.
+2. Toque una para cambiar frase, fondo, foto, tamaño (4:5, cuadrada o historia 9:16) y el nombre de su página.
+3. **Descargar PNG**, o **Descargar todas (ZIP)** con los textos para publicar.
+
+Incluye un banco de frases por categoría y una revisión que avisa de fórmulas que Facebook penaliza, fechas proféticas y noticias sin fuente.
+
+---
+
 ## 🔑 Claves de servicios (opcional, desde el menú **Ajustes**)
 
 La app **funciona sin ninguna clave** (voz neuronal gratuita, imágenes de Wikimedia y NASA, música propia, guion en modo local).

@@ -12,6 +12,9 @@ const LINKS = [
   { href: "/ayuda", label: "Ayuda", icon: "❔" },
 ];
 
+/** Herramienta independiente: un solo HTML que también funciona sin el servidor. */
+const FB_TOOL = "/imagenes-facebook.html";
+
 export function Nav() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
@@ -50,6 +53,9 @@ export function Nav() {
                 {l.label}
               </Link>
             ))}
+            <a href={FB_TOOL} target="_blank" className="rounded-lg px-3 py-2 text-sm font-medium text-zinc-300 transition hover:bg-white/5">
+              Imágenes Facebook
+            </a>
             {auth && (
               <button onClick={logout} className="rounded-lg px-3 py-2 text-sm text-zinc-500 hover:text-zinc-200">
                 Salir
@@ -74,6 +80,9 @@ export function Nav() {
                 {l.icon} {l.label}
               </Link>
             ))}
+            <a href={FB_TOOL} target="_blank" onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 text-base text-zinc-200">
+              🖼️ Imágenes Facebook
+            </a>
             {auth && (
               <button onClick={logout} className="rounded-lg px-3 py-3 text-left text-base text-zinc-400">
                 🚪 Cerrar sesión
