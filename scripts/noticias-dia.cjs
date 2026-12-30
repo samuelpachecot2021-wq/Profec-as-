@@ -3,7 +3,7 @@
  * Uso: node scripts/noticias-dia.cjs noticias.json carpeta-de-salida   (requiere playwright)
  *
  * noticias.json: [{ archivo, etiqueta, titular, etiqueta2, versiculo, cita, texto,
- *                   foto?, credito?, x?, y?, zoom?, fondo?, formato? }]
+ *                   foto?, credito?, x?, y?, zoom?, fondo?, formato?, pagina? }]
  *   titular: *entre asteriscos* lo resaltado · texto: publicación con fecha y fuente
  *   foto: ruta a un JPG/PNG; sin foto se usa el fondo dibujado (luna, tormenta, gloria, fuego, tierra, desierto)
  */
@@ -29,7 +29,7 @@ const { pathToFileURL } = require("url");
         if (foto) { const im = new Image(); im.src = foto; await im.decode(); __api.PH[1] = im; }
         const c = document.createElement("canvas");
         __api.render(c, { y: n.formato || "hoy", s: n.fondo || "tormenta", n: 1, l: n.etiqueta, t: n.titular, l2: n.etiqueta2, b: n.versiculo, r: n.cita },
-          { z: "4:5", h: "#ffd21f", b: n.pagina || "", ph: foto ? 1 : false, cr: n.credito || "", pz: n.zoom || 1, px: n.x ?? 0.5, py: n.y ?? 0.5 }, 1080);
+          { z: "4:5", h: "#ffd21f", b: n.pagina ?? "Samuel Pacheco", ph: foto ? 1 : false, cr: n.credito || "", pz: n.zoom || 1, px: n.x ?? 0.5, py: n.y ?? 0.5 }, 1080);
         return c.toDataURL("image/png");
       }, [n, foto]);
       fs.writeFileSync(path.join(salida, `${i + 1}-${n.archivo}.png`), Buffer.from(png.split(",")[1], "base64"));

@@ -404,8 +404,8 @@ function render(cv,P,O,pw){
  if(photo&&O.cr){const ts=tall?170:16;let s=25;do g.font=`600 ${s}px ${COND}`;while(g.measureText(O.cr).width>W-60&&--s>14);const w=g.measureText(O.cr).width;g.fillStyle='rgba(0,0,0,.62)';g.fillRect(W-w-36,ts,w+22,s*1.5);g.fillStyle='#fff';g.textAlign='left';g.textBaseline='alphabetic';g.fillText(O.cr,W-w-25,ts+s*1.08)}}
 
 /* ---------- Estado ---------- */
-const KEY='imagenes-profeticas-1';
-let st={P:{...BANK[0]},O:{z:'4:5',h:COL[0],b:'',cr:'',ph:false,pz:1,px:.5,py:.5},tema:''},hist=[],cat='Todas',cur=[];
+const KEY='imagenes-profeticas-2';
+let st={P:{...BANK[0]},O:{z:'4:5',h:COL[0],b:'Samuel Pacheco',cr:'',ph:false,pz:1,px:.5,py:.5},tema:''},hist=[],cat='Todas',cur=[];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({...st,O:{...st.O,ph:false}}))}catch{}};
 const load=d=>{if(d&&d.P&&LAY[d.P.y]&&SC[d.P.s]){st={P:{...BANK[0],...d.P},O:{...st.O,...d.O,ph:false},tema:d.tema||''};if(!SZ[st.O.z])st.O.z='4:5'}};
 const push=()=>{const s=JSON.stringify(st);if(hist[hist.length-1]!==s)hist.push(s);if(hist.length>60)hist.shift()};
