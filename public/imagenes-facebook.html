@@ -467,11 +467,11 @@ if(window.claude)$('fs').hidden=true;
 const plain=s=>(new DOMParser().parseFromString(s||'','text/html').body.textContent||'').replace(/\s+/g,' ').trim();
 let fseq=0;
 async function photos(){const q=$('fq').value.trim(),n=++fseq;if(!q){$('fq').focus();return}$('fm').textContent='Buscando fotos…';$('fr').replaceChildren();
- try{const u='https://commons.wikimedia.org/w/api.php?'+new URLSearchParams({action:'query',format:'json',formatversion:'2',origin:'*',generator:'search',gsrnamespace:'6',gsrlimit:'24',gsrsearch:q+' filetype:bitmap',prop:'imageinfo',iiprop:'url|size|mime|extmetadata',iiurlwidth:'1280'}),R=await fetch(u);if(!R.ok)throw Error(R.status);const d=await R.json();if(n!==fseq)return;
+ try{const u='https://commons.wikimedia.org/w/api.php?'+new URLSearchParams({action:'query',format:'json',formatversion:'2',origin:'*',generator:'search',gsrnamespace:'6',gsrlimit:'24',gsrsearch:q+' filetype:bitmap',prop:'imageinfo',iiprop:'url|size|mime|extmetadata',iiurlwidth:'1280'}),R=await fetch(u);if(!R.ok)throw Error(R.status);const d=await R.json();if(n!==fseq)return;if(d.error)throw Error(d.error.code);
   const L=(d.query?.pages||[]).sort((a,b)=>a.index-b.index).map(p=>{const i=p.imageinfo?.[0],m=i?.extmetadata||{};return i&&{th:i.thumburl||i.url,w:i.width,mime:i.mime,lic:plain(m.LicenseShortName?.value),by:plain(m.Artist?.value).slice(0,50)||'autor desconocido',t:p.title.replace(/^File:|\.\w+$/g,'')}}).filter(x=>x&&x.w>=800&&/jpeg|png|webp/.test(x.mime)&&/^(public domain|pd|cc0|cc by(-sa)? \d)/i.test(x.lic));
   $('fm').textContent=L.length?'Toca una foto. Comprueba que muestra lo que dice la noticia.':'No hay fotos libres con esa búsqueda. Prueba solo con el lugar o la persona.';
   $('fr').replaceChildren(...L.map(x=>{const b=document.createElement('button'),g=document.createElement('img');b.type='button';b.title=x.t+' · '+x.by+' · '+x.lic;g.src=x.th;g.alt=x.t;g.crossOrigin='anonymous';g.loading='lazy';b.append(g);b.onclick=async()=>{$('fm').textContent='Cargando foto…';try{const im=new Image;im.crossOrigin='anonymous';im.src=x.th;await im.decode();usePhoto(im,'Foto de archivo: '+x.by+' / '+x.lic);$('fm').textContent=x.t}catch{$('fm').textContent='Esa foto no se pudo cargar. Elige otra.'}};return b}))
- }catch{if(n===fseq)$('fm').textContent='No se pudo buscar. Revisa tu conexión a internet e inténtalo otra vez.'}}
+ }catch{if(n===fseq)$('fm').textContent='No se pudo buscar: Wikimedia está ocupado o no hay internet. Inténtalo de nuevo en un minuto.'}}
 $('fb').onclick=photos;$('fq').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();photos()}};
 $('nof').onclick=()=>{push();st.O.ph=false;sync()};
 $('var').onclick=()=>{push();st.O.ph=false;st.P.n=((st.P.n||0)+1)%50;sync()};
