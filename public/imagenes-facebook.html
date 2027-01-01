@@ -107,7 +107,7 @@ input[type=file]{position:absolute;opacity:0;width:1px;height:1px;min-height:0;p
         <div class="row"><input id="fq" type="search" autocomplete="off"><button id="fb" type="button">Buscar foto</button></div><p id="fm" class="soft" role="status"></p><div id="fr"></div></div>
       <div class="two" id="phc" hidden>
         <label>Crédito de la foto<input id="cr" maxlength="110" autocomplete="off"></label>
-        <label>Acercar<input type="range" id="pz" min="1" max="3" step=".01" value="1"></label>
+        <label>Acercar<input type="range" id="pz" min="0.5" max="3" step=".01" value="1"></label>
         <label>Mover a los lados<input type="range" id="px" min="0" max="1" step=".01" value=".5"></label>
         <label>Mover arriba o abajo<input type="range" id="py" min="0" max="1" step=".01" value=".5"></label>
       </div>
@@ -146,7 +146,7 @@ const $=i=>document.getElementById(i), W=1080;
 const DISP='Anton,Impact,sans-serif', COND='"Barlow Condensed","Arial Narrow",sans-serif', SER='Spectral,Georgia,serif';
 
 /* ---------- Contenido ---------- */
-const LAY={noticia:'Titular',hoy:'Hoy y la Biblia',frase:'Frase de impacto',lista:'Lista',pregunta:'Debate',mito:'Se dice / está escrito',versiculo:'Versículo',oracion:'Oración'};
+const LAY={noticia:'Titular',rostro:'Protagonista',hoy:'Hoy y la Biblia',frase:'Frase de impacto',lista:'Lista',pregunta:'Debate',mito:'Se dice / está escrito',versiculo:'Versículo',oracion:'Oración'};
 const SC={luna:'Luna de sangre',tormenta:'Tormenta',gloria:'Cielo abierto',fuego:'Fuego',tierra:'La Tierra',desierto:'Desierto',papel:'Pergamino',rojo:'Rojo liso'};
 const SZ={'4:5':['Vertical 4:5',1350],'1:1':['Cuadrada',1080],'9:16':['Historia 9:16',1920]};
 const COL=['#ffd21f','#ff5a45','#f0c870','#7fe0ff','#ffffff'];
@@ -367,6 +367,14 @@ function render(cv,P,O,pw){
   if(B){y-=B.h+(R?8:0);put(g,B,M,y,{c:lite?ink:'#efe7e4'});y-=24}
   const T=fit(g,P.t,{f:DISP,w:CW,h:Math.min(H*.42,y-top-120),max:158,lh:1.2,up:1});y-=T.h;put(g,T,M,y,{c:ink,hc:hi,sh:!lite});
   if(P.l)tag(g,P.l,M,y-72);brand(bot,ink,'left')
+ }else if(P.y==='rostro'){ /* persona arriba, sin texto encima de la cara */
+  bgd(0,H);const B=P.b?fit(g,P.b,{f:COND,wt:600,w:CW,h:120,max:48,lh:1.14}):null;let y=bot-bh;const yr=P.r?y-=50:0;if(B)y-=B.h+6;const yb=y;y-=22;
+  const T=fit(g,P.t,{f:DISP,w:CW,h:H*.25,max:130,lh:1.2,up:1});y-=T.h;const R=y-46;
+  if(photo){const t=mkc(24,30),q=t.getContext('2d');q.drawImage(photo,0,0,24,30);g.imageSmoothingQuality='high';g.drawImage(t,0,0,W,H);
+   const s=Math.max(R/.64/photo.height,photo.width>photo.height?R/photo.height:0)*O.pz,w=photo.width*s,ph=photo.height*s,c=mkc(pw,Math.ceil(R*k)),f=c.getContext('2d'),x=(W-w)*O.px;f.scale(k,k);f.drawImage(photo,x,(R-ph)*O.py,w,ph);
+   if(w<W){f.globalCompositeOperation='destination-in';const m=f.createLinearGradient(x,0,x+w,0);[[0,0],[.12,1],[.88,1],[1,0]].forEach(([a,b])=>m.addColorStop(a,`rgba(0,0,0,${b})`));f.fillStyle=m;f.fillRect(0,0,W,R)}g.drawImage(c,0,0,W,c.height/k)}
+  const e=R/H;shade(g,H,[[0,0],[e*.72,0],[e,.96],[1,1]]);
+  put(g,T,M,y,{c:'#fff',hc,sh:1});tag(g,P.l,M,y-72);if(B)put(g,B,M,yb,{c:'#efe7e4'});if(P.r){g.font=`700 44px ${COND}`;g.fillStyle=hc;g.textAlign='left';g.textBaseline='alphabetic';g.fillText(P.r,M,yr+38)}brand(bot,'#fff','left')
  }else if(P.y==='hoy'||P.y==='mito'){
   const m=P.y==='mito',S=Math.round(H*(m?.46:photo?.6:.52));bgd(0,S);
   const q=g.createLinearGradient(0,0,0,S);(photo?[[0,.12],[.4,.04],[.66,.72],[1,.94]]:[[0,.1],[.3,.12],[.72,.8],[1,.93]]).forEach(([p,a])=>q.addColorStop(p,`rgba(6,3,5,${m?Math.max(a,.62):a})`));g.fillStyle=q;g.fillRect(0,0,W,S);
@@ -413,8 +421,8 @@ let q1=0;const paint=()=>{cancelAnimationFrame(q1);q1=requestAnimationFrame(()=>
 const say=t=>{$('msg').textContent=t};
 const btns=(id,o,fn)=>{$(id).replaceChildren(...Object.entries(o).map(([k,n])=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=n;b.onclick=()=>fn(k);return b}))};
 const press=(id,k)=>{for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.k===k)};
-const USE={noticia:'l t b r',hoy:'l l2 t b r',mito:'l l2 t b r',frase:'t b',lista:'l t b r',pregunta:'l t b r',versiculo:'l b r',oracion:'l t b r'};
-const BN={noticia:'Línea de apoyo',hoy:'Versículo',mito:'Versículo o respuesta',frase:'Línea final',lista:'Puntos, uno por línea',pregunta:'Las dos posturas, una por línea',versiculo:'Versículo',oracion:'Oración'};
+const USE={noticia:'l t b r',rostro:'l t b r',hoy:'l l2 t b r',mito:'l l2 t b r',frase:'t b',lista:'l t b r',pregunta:'l t b r',versiculo:'l b r',oracion:'l t b r'};
+const BN={noticia:'Línea de apoyo',rostro:'Versículo o línea de apoyo',hoy:'Versículo',mito:'Versículo o respuesta',frase:'Línea final',lista:'Puntos, uno por línea',pregunta:'Las dos posturas, una por línea',versiculo:'Versículo',oracion:'Oración'};
 function sync(){const P=st.P;for(const i of ['l','l2','t','b','r','c'])if($(i).value!==(P[i]||''))$(i).value=P[i]||'';$('brand').value=st.O.b;
  const u=USE[P.y].split(' ');for(const i of ['l','l2','t','b','r'])$('L'+i).hidden=!u.includes(i),$('L'+i).style.display=u.includes(i)?'':'none';$('bn').textContent=BN[P.y];
  press('lay',P.y);press('siz',st.O.z);press('sc',st.O.ph?'':P.s);press('col',st.O.h);$('nof').hidden=!st.O.ph;$('phc').hidden=!st.O.ph;$('phc').style.display=st.O.ph?'':'none';$('var').disabled=false;

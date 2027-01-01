@@ -5,6 +5,7 @@
  * noticias.json: [{ archivo, etiqueta, titular, etiqueta2, versiculo, cita, texto,
  *                   foto?, credito?, x?, y?, zoom?, fondo?, formato?, pagina? }]
  *   titular: *entre asteriscos* lo resaltado · texto: publicación con fecha y fuente
+ *   formato: hoy (por defecto), rostro (retrato arriba sin tapar la cara; use y: 0), frase, lista…
  *   foto: ruta a un JPG/PNG; sin foto se usa el fondo dibujado (luna, tormenta, gloria, fuego, tierra, desierto)
  */
 const { chromium } = require("playwright");
